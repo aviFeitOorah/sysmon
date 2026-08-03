@@ -1,4 +1,4 @@
-﻿<!--
+<!--
   sysmon-config | A Sysmon configuration focused on default high-quality event tracing and easy customization by the community
   Source version:	74 | Date: 2021-07-08
   Source project:	https://github.com/SwiftOnSecurity/sysmon-config
@@ -9,7 +9,8 @@
   Fork project:	<N/A>
   Fork license:	<N/A>
 
-  REQUIRED: Sysmon version 13 or higher (due to changes in syntax and bug-fixes)
+  REQUIRED: Sysmon 15.x, which provides schema 4.91. Older binaries will reject this schemaversion outright.
+	Validated against Sysmon 15.20 ("Configuration file validated").
 	https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon
 
   NOTE: To collect Sysmon logs centrally for free, see https://aka.ms/WEF | Command to allow log access to the Network Service:
@@ -55,7 +56,8 @@
   - "Image" is a technical term for a compiled binary file like an EXE or DLL. Also, it can match just the filename, or entire path.
   - "ProcessGuid" and "LoginGuid" are not random, they contain some embedded information. https://gist.github.com/mattifestation/0102042160c9a60b2b847378c0ef70b4
 
-  FILTERING: Filter conditions available for use are: is,is not,contains,contains any,contains all,excludes,excludes any,excludes all,begin with,end with,less than,more than,image
+  FILTERING: Filter conditions available in schema 4.91 are: is,is not,contains,contains any,is any,contains all,excludes,excludes any,excludes all,begin with,not begin with,end with,not end with,less than,more than,image
+  - Newer than 4.50: "is any", "not begin with", "not end with". This config does not yet use them.
   - The "image" filter is usable on any field. Same as "is" but can either match entire string, or only the text after last "\". Credit: @mattifestation
 
 -->
@@ -558,7 +560,766 @@
 		<!--COMMENT:	Monitor for processes accessing other process' memory.-->
 
 		<!--DATA: UtcTime, SourceProcessGuid, SourceProcessId, SourceThreadId, SourceImage, TargetProcessGuid, TargetProcessId, TargetImage, GrantedAccess, CallTrace-->
-	<!--ProcessAccess filter conditions removed: Sysmon 15.20 crashes with any ProcessAccess filter conditions (STATUS_STACK_BUFFER_OVERRUN). Remove rules to restore monitoring when fixed.-->
+	<RuleGroup name="" groupRelation="or">
+		<ProcessAccess onmatch="exclude">
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\slack\app-4.45.64\slack.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\MSTeams_25212.2204.3869.2204_x64__8wekyb3d8bbwe\ms-teams.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\svchost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\RuntimeBroker.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Google\Chrome\Application\chrome.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\Programs\3CXDesktopApp\app\3CXDesktopApp.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Common Files\Microsoft Shared\ClickToRun\OfficeC2RClient.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.CommandPalette_0.3.1871.0_x64__8wekyb3d8bbwe\Microsoft.CmdPal.UI.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.ColorPickerUI.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\Explorer.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\LGHUB\system_tray\lghub_system_tray.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Notepad++\notepad++.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\SonicWall\SSL-VPN\NetExtender\NEGui.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft Office\root\Office16\ONENOTE.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft OneDrive\OneDrive.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.YourPhone_1.25071.54.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\ShellHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.22.12111.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\Splashtop\Splashtop Remote\Server\SRAppPB.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.OutlookForWindows_1.2025.806.300_x64__8wekyb3d8bbwe\olk.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\backgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\DllHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\conhost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\taskhostw.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\SonicWall\SSL-VPN\NetExtender\NEIdle.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\MicrosoftWindows.CrossDevice_1.25081.52.0_x64__cw5n1h2txyewy\CrossDeviceService.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\regedit.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\AnyDesk\AnyDesk.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\VMware\VMware Workstation\vmware-tray.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Common Files\Microsoft Shared\ClickToRun\AppVShNotify.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\LGHUB\lghub_agent.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft Office\root\Office16\ONENOTEM.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft OneDrive\25.149.0803.0003\FileCoAuth.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft OneDrive\25.149.0803.0003\OneDrive.Sync.Service.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_1.26.430.0_x64__8wekyb3d8bbwe\WindowsPackageManagerServer.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.14.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\MicrosoftWindows.Client.WebExperience_525.22301.90.0_x64__cw5n1h2txyewy\Dashboard\Widgets.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\Sysmon64.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_helper.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\DriverStore\FileRepository\wavesapo12de.inf_amd64_f5cc64c07bd9d637\WavesSvc64.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\SecurityHealthSystray.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\oobe\UserOOBEBroker.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\AppActions.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\sihost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\wbem\unsecapp.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\BackgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Google\Chrome\Application\chrome.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\backgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\DllHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\svchost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\RuntimeBroker.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\conhost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\MSTeams_25212.2204.3869.2204_x64__8wekyb3d8bbwe\ms-teams.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\taskhostw.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Common Files\Microsoft Shared\ClickToRun\OfficeC2RClient.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Common Files\Microsoft Shared\ClickToRun\AppVShNotify.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft Office\root\Office16\ONENOTE.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft Office\root\Office16\ONENOTEM.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft OneDrive\25.149.0803.0003\FileCoAuth.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft OneDrive\25.149.0803.0003\OneDrive.Sync.Service.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft OneDrive\OneDrive.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Notepad++\notepad++.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.14.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.YourPhone_1.25071.54.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\MicrosoftWindows.Client.WebExperience_525.22301.90.0_x64__cw5n1h2txyewy\Dashboard\Widgets.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\MicrosoftWindows.CrossDevice_1.25081.52.0_x64__cw5n1h2txyewy\CrossDeviceService.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\Sysmon64.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\ShellHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\Taskmgr.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\oobe\UserOOBEBroker.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\regedit.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\AnyDesk\AnyDesk.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\SonicWall\SSL-VPN\NetExtender\NEGui.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\SonicWall\SSL-VPN\NetExtender\NEIdle.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\Splashtop\Splashtop Remote\Server\SRAppPB.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\VMware\VMware Workstation\vmware-tray.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\LGHUB\lghub_agent.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\LGHUB\system_tray\lghub_system_tray.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.CommandPalette_0.3.1871.0_x64__8wekyb3d8bbwe\Microsoft.CmdPal.UI.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_1.26.430.0_x64__8wekyb3d8bbwe\WindowsPackageManagerServer.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.OutlookForWindows_1.2025.806.300_x64__8wekyb3d8bbwe\olk.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\Explorer.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_helper.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\SecurityHealthSystray.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\AppActions.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\sihost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\wbem\unsecapp.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.22.12111.0_x64__8wekyb3d8bbwe\OpenConsole.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.22.12111.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\BackgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\smartscreen.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\SearchProtocolHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\svchost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\Svchost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\BackgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Google\Chrome\Application\chrome.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\Explorer.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\RuntimeBroker.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\CrowdStrike\CSFalconContainer.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageHeartbeat\AgentPackageHeartbeat.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files (x86)\Dell\UpdateService\ServiceShell.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\uus\packages\preview\AMD64\MoUsoCoreWorker.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\MicrosoftWindows.Client.WebExperience_525.22301.90.0_x64__cw5n1h2txyewy\Dashboard\Widgets.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\backgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\WindowsApps\MSTeams_25212.2204.3869.2204_x64__8wekyb3d8bbwe\ms-teams.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\Taskmgr.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageTicketing\AgentPackageTicketing.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\compattelrunner.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\SearchFilterHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_helper.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Google\Chrome\Application\chrome.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_helper.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Program Files\CrowdStrike\CSFalconService.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\CrowdStrike\CSFalconContainer.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\SearchIndexer.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\lsass.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\lsass.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageHeartbeat\AgentPackageHeartbeat.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\lsass.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\svchost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\lsass.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageTicketing\AgentPackageTicketing.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\lsass.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\BackgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\lsass.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\.dotnet\dotnet.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\lsass.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageMonitoring\AgentPackageMonitoring.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\lsass.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\System32\svchost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\sppsvc.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Common Files\Microsoft Shared\ClickToRun\OfficeC2RClient.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\sppsvc.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\csrss.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\conhost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\csrss.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageHeartbeat\AgentPackageHeartbeat.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Program Files\WindowsApps\MSTeams_25212.2204.3869.2204_x64__8wekyb3d8bbwe\ms-teams.exe</SourceImage>
+				<TargetImage condition="image">msedgewebview2.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\RuntimeBroker.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\BackgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\RuntimeBroker.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\backgroundTaskHost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\RuntimeBroker.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\Explorer.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\Explorer.EXE</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Google\Chrome\Application\chrome.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\Explorer.EXE</SourceImage>
+				<TargetImage condition="is">C:\Program Files\Microsoft Office\root\Office16\ONENOTE.EXE</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe</SourceImage>
+				<TargetImage condition="is">C:\Windows\system32\svchost.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\svchost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageHeartbeat\AgentPackageHeartbeat.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\conhost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageHeartbeat\AgentPackageHeartbeat.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\conhost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageTicketing\AgentPackageTicketing.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\conhost.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageMonitoring\AgentPackageMonitoring.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\AteraAgent.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageHeartbeat\AgentPackageHeartbeat.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\AteraAgent.exe</SourceImage>
+				<TargetImage condition="is">C:\Program Files\ATERA Networks\AteraAgent\Agent\packages\AgentPackageMonitoring\AgentPackageMonitoring.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.ColorPickerUI.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.PowerLauncher.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.FancyZones.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.PowerOCR.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\WinUI3Apps\PowerToys.Settings.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\FathomVideo\app-1.41.0\Fathom.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\WinUI3Apps\PowerToys.Peek.UI.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.AlwaysOnTop.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.Awake.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.CropAndLock.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\Taskmgr.exe</SourceImage>
+				<TargetImage condition="end with">\Downloads\winlogbeat\winlogbeat.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\slack\app-4.45.64\slack.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\FathomVideo\app-1.41.0\Fathom.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\Programs\3CXDesktopApp\app\3CXDesktopApp.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\WinUI3Apps\PowerToys.Settings.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.AlwaysOnTop.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.Awake.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.ColorPickerUI.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.CropAndLock.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.FancyZones.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.PowerLauncher.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.PowerOCR.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\PowerToys.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\PowerToys\WinUI3Apps\PowerToys.Peek.UI.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\wbem\wmiprvse.exe</SourceImage>
+				<TargetImage condition="end with">\Downloads\winlogbeat\winlogbeat.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\FathomVideo\app-1.41.0\Fathom.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\slack\app-4.45.64\slack.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\Programs\3CXDesktopApp\app\3CXDesktopApp.exe</TargetImage>
+			</Rule>
+			<Rule groupRelation="and">
+				<SourceImage condition="is">C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_helper.exe</SourceImage>
+				<TargetImage condition="end with">\AppData\Local\Programs\3CXDesktopApp\app\3CXDesktopApp.exe</TargetImage>
+			</Rule>
+		</ProcessAccess>
+	</RuleGroup>
 	<!--SYSMON EVENT ID 11 : FILE CREATED [FileCreate]-->
 		<!--EVENT 11: "File created"-->
 		<!--NOTE:	Other filesystem "minifilters" can make it appear to Sysmon that some files are being written twice. This is not a Sysmon issue, per Mark Russinovich.-->
@@ -625,19 +1386,22 @@
 		</FileCreate>
 	</RuleGroup>
 
-	<RuleGroup name="" groupRelation="and">
+	<RuleGroup name="" groupRelation="or">
 		<FileCreate onmatch="exclude">
 			<!--SECTION: Microsoft-->
 			<!--SECTION: Microsoft:Office:Click2Run-->
 			<!--SECTION: Windows-->
 			<!--SECTION: Windows:Updates-->
+			<!--SECTION: Custom-->
+			<!--NOTE: The two conditions below are AND-ed. "Image" is the process doing the writing and
+				"TargetFilename" is the file written, so as written this pair is unlikely to ever match
+				(a .yml.new file is not a process). If the intent was "winlogbeat.exe writing its own
+				config", the two values need to be swapped. Left as authored - verify before relying on it. -->
+			<Rule groupRelation="and">
+				<Image condition="end with">\Downloads\winlogbeat\data\.winlogbeat.yml.new</Image>
+				<TargetFilename condition="end with">\Downloads\winlogbeat\winlogbeat.exe</TargetFilename>
+			</Rule>
 		</FileCreate>
-	</RuleGroup>
-	<RuleGroup name="" groupRelation="and">
-		<FileCreate onmatch="exclude">
-		<Image condition="end with">\Downloads\winlogbeat\data\.winlogbeat.yml.new</Image>
-		<TargetFilename condition="end with">\Downloads\winlogbeat\winlogbeat.exe</TargetFilename>
-	</FileCreate>
 	</RuleGroup>
 
 
@@ -887,7 +1651,6 @@
 		<!--NOTE: Other filesystem minifilters can make it appear to Sysmon that some files are being written twice. This is not a Sysmon issue, per Mark Russinovich.-->
 
 		<!--DATA: UtcTime, ProcessGuid, ProcessId, Image, TargetFilename, CreationUtcTime, Hash-->
-	<RuleGroup name="" groupRelation="or">
 		<FileCreateStreamHash onmatch="include">
 			<TargetFilename condition="contains">Downloads</TargetFilename> <!--Downloaded files. Does not include "Run" files in IE-->
 			<TargetFilename condition="contains">Temp\7z</TargetFilename> <!--7zip extractions-->
@@ -909,7 +1672,6 @@
 			<TargetFilename condition="end with">.wsc</TargetFilename> <!--Scripting | Credit @bartblaze -->
 			<TargetFilename condition="end with">.wsf</TargetFilename> <!--Scripting | Credit @bartblaze -->
 		</FileCreateStreamHash>
-	</RuleGroup>
 
 	<RuleGroup name="" groupRelation="or">
 		<FileCreateStreamHash onmatch="exclude">
@@ -1151,12 +1913,6 @@
 		-->
 
 		<!--DATA: RuleName, UtcTime, ProcessGuid, ProcessId, User, Image, TargetFilename, Hashes, IsExecutable, Archived -->
-
-
-	<RuleGroup name="" groupRelation="or">
-		<ClipboardChange onmatch="exclude">
-		</ClipboardChange>
-	</RuleGroup>
 
 
 	<!--SYSMON EVENT ID 24 : CLIPBOARD EVENT MONITORING [ClipboardChange]-->
